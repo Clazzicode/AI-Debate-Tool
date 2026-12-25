@@ -7,6 +7,8 @@ const statuses: Record<string, string> = {
   signin_failed: "Sign in failed. Check your email and password.",
   signup_failed: "Sign up failed. Check your details or try signing in.",
   check_email: "Check your email for the confirmation link, then sign in.",
+  confirm_email: "Confirm your email using the link we sent before signing in. Check your spam folder too.",
+  email_recently_sent: "A confirmation email was recently requested. Check your inbox and spam folder before trying again.",
   confirmation_failed: "That confirmation link expired or is invalid. Try creating your account again.",
 };
 
