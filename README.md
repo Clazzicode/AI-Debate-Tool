@@ -26,7 +26,7 @@ The sample responses are written for the bakery prompt. A custom prompt is recor
 
 ## Backend foundation
 
-The database migration in `supabase/migrations` creates private conversations and branching messages with account-level row access policies. The `/login` page supports email/password sign-in once a dedicated Supabase project is connected. `/workspace` reads the signed-in user's conversations. `GET` and `POST /api/conversations` require a verified user session and use that user's database permissions. The migration has not yet been applied to a hosted database.
+The database migration in `supabase/migrations` creates private conversations and branching messages with account-level row access policies. It is applied to the dedicated [AI Debate Tool Supabase project](https://supabase.com/dashboard/project/chffklvmtkimkfibhkqb). The `/login` page supports email/password sign-in. `/workspace` reads the signed-in user's conversations. `GET` and `POST /api/conversations` require a verified user session and use that user's database permissions.
 
 Copy `.env.example` to `.env.local` and set the dedicated project's URL and publishable key. Never put a secret or service-role key in a `NEXT_PUBLIC_` variable. The demo at `/` still works without Supabase configuration.
 
