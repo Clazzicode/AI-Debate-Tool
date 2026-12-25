@@ -7,6 +7,7 @@ const statuses: Record<string, string> = {
   signin_failed: "Sign in failed. Check your email and password.",
   signup_failed: "Sign up failed. Check your details or try signing in.",
   check_email: "Check your email for the confirmation link, then sign in.",
+  confirmation_failed: "That confirmation link expired or is invalid. Try creating your account again.",
 };
 
 export default async function Login({ searchParams }: { searchParams: Promise<{ status?: string }> }) {
