@@ -32,6 +32,16 @@ export async function signUp(formData: FormData) {
   redirect("/login?status=check_email");
 }
 
+export async function resendConfirmation(formData: FormData) {
+  const email = formData.get("email");
+  if (typeof email !== "string" || !email.trim().includes("@")) redirect("/login?status=invalid_email");
+  const client = await createClient();
+  const { error } = await client.auth.resend({ type: "signup", email: email.trim() });
+  if (error?.code === "over_email_send_rate_limit") redirect("/login?status=email_recently_sent");
+  if (error) redirect("/login?status=resend_failed");
+  redirect("/login?status=check_email");
+}
+
 export async function signOut() {
   const client = await createClient();
   await client.auth.signOut();
